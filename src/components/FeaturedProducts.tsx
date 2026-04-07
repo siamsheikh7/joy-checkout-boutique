@@ -5,6 +5,7 @@ const products = [
     id: 1,
     name: "Silk Blend Blazer",
     price: 245,
+    originalPrice: 320,
     image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80",
     tag: "New",
   },
@@ -27,7 +28,56 @@ const products = [
     price: 320,
     image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80",
   },
+  {
+    id: 5,
+    name: "Oversized Wool Coat",
+    price: 389,
+    originalPrice: 450,
+    image: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=500&q=80",
+    tag: "Sale",
+  },
+  {
+    id: 6,
+    name: "Satin Midi Skirt",
+    price: 145,
+    image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&q=80",
+    tag: "New",
+  },
+  {
+    id: 7,
+    name: "Classic Oxford Shirt",
+    price: 98,
+    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80",
+  },
+  {
+    id: 8,
+    name: "Suede Ankle Boots",
+    price: 275,
+    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80",
+    tag: "Trending",
+  },
+  {
+    id: 9,
+    name: "Gold Chain Necklace",
+    price: 165,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80",
+  },
+  {
+    id: 10,
+    name: "Tailored Slim Chinos",
+    price: 115,
+    originalPrice: 150,
+    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80",
+    tag: "Sale",
+  },
 ];
+
+const tagColors: Record<string, string> = {
+  New: "bg-accent text-accent-foreground",
+  Bestseller: "bg-foreground text-primary-foreground",
+  Sale: "bg-destructive text-destructive-foreground",
+  Trending: "bg-accent text-accent-foreground",
+};
 
 const FeaturedProducts = () => {
   return (
@@ -44,16 +94,16 @@ const FeaturedProducts = () => {
           </div>
           <a
             href="#all"
-            className="text-xs tracking-[0.2em] uppercase font-body text-foreground hover:text-accent transition-colors hidden sm:block"
+            className="text-xs tracking-[0.2em] uppercase font-body text-foreground hover:text-accent transition-colors hidden sm:block border-b border-foreground pb-0.5"
           >
             View All →
           </a>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
           {products.map((product) => (
             <div key={product.id} className="group cursor-pointer">
-              <div className="relative aspect-[3/4] overflow-hidden bg-muted mb-4">
+              <div className="relative aspect-[3/4] overflow-hidden bg-muted mb-3">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -61,28 +111,35 @@ const FeaturedProducts = () => {
                   loading="lazy"
                 />
                 {product.tag && (
-                  <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] tracking-[0.15em] uppercase font-body px-3 py-1">
+                  <span className={`absolute top-2 left-2 text-[10px] tracking-[0.15em] uppercase font-body px-2.5 py-1 ${tagColors[product.tag] || "bg-accent text-accent-foreground"}`}>
                     {product.tag}
                   </span>
                 )}
                 <button
-                  className="absolute top-3 right-3 p-2 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:text-accent"
+                  className="absolute top-2 right-2 p-1.5 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:text-accent rounded-full"
                   aria-label={`Add ${product.name} to wishlist`}
                 >
-                  <Heart size={16} />
+                  <Heart size={14} />
                 </button>
-                <div className="absolute bottom-0 left-0 right-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <button className="w-full bg-foreground text-primary-foreground text-xs tracking-[0.15em] uppercase font-body py-3 hover:bg-accent hover:text-accent-foreground transition-colors">
+                <div className="absolute bottom-0 left-0 right-0 p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <button className="w-full bg-foreground text-primary-foreground text-[10px] tracking-[0.15em] uppercase font-body py-2.5 hover:bg-accent hover:text-accent-foreground transition-colors">
                     Add to Bag
                   </button>
                 </div>
               </div>
-              <h3 className="font-body text-sm font-light text-foreground mb-1">
+              <h3 className="font-body text-xs sm:text-sm font-light text-foreground mb-1 truncate">
                 {product.name}
               </h3>
-              <p className="font-body text-sm text-muted-foreground">
-                ${product.price}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="font-body text-sm font-medium text-foreground">
+                  ${product.price}
+                </p>
+                {product.originalPrice && (
+                  <p className="font-body text-xs text-muted-foreground line-through">
+                    ${product.originalPrice}
+                  </p>
+                )}
+              </div>
             </div>
           ))}
         </div>
